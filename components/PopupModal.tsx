@@ -96,7 +96,7 @@ export default function PopupModal() {
             {p.dismissible && (
               <button
                 onClick={close}
-                aria-label="Tutup"
+                aria-label="Close"
                 className="absolute top-3 right-3 z-10 p-2 rounded-full bg-black/25 text-white hover:bg-black/40 backdrop-blur-sm transition"
               >
                 <X className="w-4 h-4" />
@@ -126,7 +126,7 @@ export default function PopupModal() {
                     onClick={close}
                     className="copper-metal inline-flex items-center gap-2 px-5 py-2.5 rounded-full text-sm font-semibold relative overflow-hidden hover:brightness-110 transition-[filter]"
                   >
-                    {p.linkLabel || "Selengkapnya"}
+                    {p.linkLabel || "Learn more"}
                     <ArrowRight className="w-4 h-4" />
                   </Link>
                 )}
@@ -135,7 +135,7 @@ export default function PopupModal() {
                     onClick={close}
                     className="text-sm font-medium text-white/80 hover:text-white px-3 py-2 rounded-full hover:bg-white/10 transition"
                   >
-                    Tutup
+                    Close
                   </button>
                 )}
               </div>

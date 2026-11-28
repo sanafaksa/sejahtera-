@@ -188,7 +188,7 @@ export default function CraftsmanshipSection() {
             aria-expanded={open}
             className="inline-flex items-center gap-2 px-6 py-3 rounded-full border border-[#d9c3ad] bg-white/70 text-[#7d441a] text-sm font-semibold hover:bg-white transition-colors"
           >
-            <span>{open ? "Tutup" : "Lihat selengkapnya"}</span>
+            <span>{open ? "Show less" : "Read more"}</span>
             <ChevronDown
               className={`w-4 h-4 transition-transform duration-300 ${
                 open ? "rotate-180" : ""

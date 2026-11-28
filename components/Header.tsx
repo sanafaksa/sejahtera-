@@ -127,14 +127,14 @@ export default function Header() {
                 rel="noopener noreferrer"
                 className="ml-2 underline underline-offset-2 font-semibold hover:text-[#ffe9d4] whitespace-nowrap"
               >
-                {ann.linkLabel || "Selengkapnya"}
+                {ann.linkLabel || "Learn more"}
               </a>
             )}
           </span>
           {ann.dismissible && (
             <button
               onClick={dismissAnn}
-              aria-label="Tutup pengumuman"
+              aria-label="Close announcement"
               className="shrink-0 p-1 rounded-md hover:bg-white/15 transition-colors"
             >
               <X className="w-3.5 h-3.5" />
