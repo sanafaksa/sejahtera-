@@ -5,36 +5,58 @@ import PageHero from "@/components/PageHero";
 import JsonLd from "@/components/JsonLd";
 import ProductCard from "@/components/ProductCard";
 import ExportEnquiryForms from "@/components/export/ExportEnquiryForms";
-import { SITE, absoluteUrl, pageMetadata, webPageStructuredData } from "@/lib/site";
+import { SITE, SITE_URL, absoluteUrl, webPageStructuredData } from "@/lib/site";
 import { getProductList } from "@/lib/public-data";
 import { categorizeProduct, productsInCategory } from "@/lib/categories";
 
 export const revalidate = 3600;
 
 const DESCRIPTION =
-  "Handcrafted copper and brass bathtubs, basins, doors and architectural metalwork, made to order in Indonesia for hotels, resorts, designers and private homes worldwide.";
+  "Handcrafted copper bathtubs, wash basins, brass doors and architectural metalwork for hotels, resorts and premium homes worldwide.";
 
-export const metadata: Metadata = pageMetadata({
-  title: "Custom Copper Products Manufacturer in Indonesia",
+// Metadata is built inline (the same render-time system product pages use) so
+// this page targets international keywords only — the global SITE_KEYWORDS are
+// intentionally NOT merged here, keeping "Indonesia"/"Bali" out of the Export page.
+const SOCIAL_TITLE = `Custom Copper Products Manufacturer for International Projects | ${SITE.name}`;
+const OG_IMAGE = { url: SITE.ogImage, alt: "Handcrafted copper and brass pieces by Ilavioo" };
+
+export const metadata: Metadata = {
+  title: "Custom Copper Products Manufacturer for International Projects",
   description: DESCRIPTION,
-  path: "/export",
   keywords: [
-    "custom copper products manufacturer Indonesia",
-    "architectural metalwork Indonesia",
-    "copper products for hotels and resorts",
-    "custom copper products for hospitality projects",
-    "brass doors and wall panels manufacturer",
-    "copper bathtub supplier for hotels",
-    "handcrafted metalwork for architects",
-    "handcrafted copper bathtubs Indonesia",
+    // Primary
+    "custom copper products manufacturer",
+    "custom copper bathtubs",
+    "handcrafted copper bathtubs",
     "custom copper wash basins",
-    "copper bathroom products for luxury homes",
-    "handmade copper products for interiors",
-    "premium copper home decor",
-    "handcrafted brass interior products",
+    "copper products for hotels and resorts",
+    // Secondary
+    "architectural metalwork manufacturer",
+    "brass doors and wall panels",
+    "custom copper products for hospitality projects",
+    "copper and brass interior products",
+    "bespoke copper bathtub for luxury home",
+    "handcrafted copper products worldwide",
+    "custom copper basin supplier",
+    "premium copper bathroom products",
   ],
-  images: [{ url: SITE.ogImage, alt: "Handcrafted copper and brass pieces by Ilavioo, made in Indonesia" }],
-});
+  alternates: { canonical: "/export" },
+  openGraph: {
+    type: "website",
+    siteName: SITE.name,
+    locale: "en_US",
+    url: "/export",
+    title: SOCIAL_TITLE,
+    description: DESCRIPTION,
+    images: [OG_IMAGE],
+  },
+  twitter: {
+    card: "summary_large_image",
+    title: SOCIAL_TITLE,
+    description: DESCRIPTION,
+    images: [OG_IMAGE.url],
+  },
+};
 
 const PROCESS = [
   "Choose a product or describe the project",
@@ -42,6 +64,17 @@ const PROCESS = [
   "Discuss material, finish and technical requirements",
   "Review the quotation and specifications",
   "Confirm the next production step after approval",
+];
+
+const CUSTOMIZE = [
+  { label: "Product type", text: "Bathtubs, basins, doors, wall panels, lighting or décor." },
+  { label: "Quantity", text: "A single statement piece or a full project run." },
+  { label: "Dimensions", text: "Built to your exact measurements." },
+  { label: "Material", text: "Solid copper or brass." },
+  { label: "Finish", text: "Polished, brushed, hammered or antique patina." },
+  { label: "Intended application", text: "Residential, hospitality or architectural." },
+  { label: "Reference images or drawings", text: "Share photos, sketches or CAD files." },
+  { label: "Project requirements", text: "Specifications, schedules and technical needs." },
 ];
 
 const FAQ_B2B = [
@@ -159,6 +192,18 @@ export default async function ExportPage() {
   ];
 
   const structuredData = [
+    {
+      // Same entity as the homepage Organization (@id match); minimal fields here,
+      // deliberately without geo areaServed so no Indonesia/Bali appears on /export.
+      "@context": "https://schema.org",
+      "@type": "Organization",
+      "@id": `${SITE_URL}/#organization`,
+      name: SITE.name,
+      legalName: SITE.legalName,
+      url: SITE_URL,
+      logo: absoluteUrl(SITE.logo),
+      sameAs: [SITE.social.instagram, SITE.social.threads, SITE.social.tiktok],
+    },
     ...webPageStructuredData({
       type: "WebPage",
       path: "/export",
@@ -184,7 +229,7 @@ export default async function ExportPage() {
       <PageHero
         crumb="Export"
         title="Handcrafted Copper and Brass Products for International Projects"
-        description="Custom copper and brass, hand-made to order in Boyolali, Indonesia — for architects, hospitality projects and premium homes worldwide."
+        description="Custom copper and brass, hand-made to order for architects, hospitality projects and premium homes worldwide."
         fadeTo="#faf8f5"
       />
 
@@ -192,10 +237,10 @@ export default async function ExportPage() {
       <section className="pb-12 sm:pb-16">
         <div className="max-w-3xl mx-auto px-5 sm:px-8 text-stone-700 text-base sm:text-lg leading-relaxed space-y-4 [&_strong]:text-stone-900 [&_a]:text-[#A8602A] [&_a]:underline [&_a]:underline-offset-2">
           <p>
-            Ilavioo (PT. Ilavioo Nusantara Sejahtera) is a copper and brass manufacturer in{" "}
-            <strong>Boyolali, Central Java, Indonesia</strong>. We hand-make bathtubs, basins, carved brass doors,
-            wall panels and décor to order for clients worldwide — from <strong>hotels, resorts and design studios</strong>{" "}
-            to <strong>private homeowners</strong>.
+            Ilavioo (PT. Ilavioo Nusantara Sejahtera) is a manufacturer of <strong>handcrafted copper and brass
+            products</strong>. We hand-make bathtubs, basins, carved brass doors, wall panels and décor to order for
+            clients <strong>worldwide</strong> — from <strong>hotels, resorts and design studios</strong> to{" "}
+            <strong>private homeowners</strong>.
           </p>
           <p>
             Explore our <Link href="/collections/copper-bathtubs">copper bathtub collection</Link>,{" "}
@@ -304,8 +349,28 @@ export default async function ExportPage() {
         </div>
       </section>
 
-      {/* Enquiry process */}
+      {/* Customization */}
       <section className="py-14 sm:py-20 bg-white border-y border-stone-200/70">
+        <div className="max-w-6xl mx-auto px-5 sm:px-8">
+          <h2 className="font-display text-2xl sm:text-3xl lg:text-4xl font-bold text-[#17120d] mb-3">
+            Customize every piece
+          </h2>
+          <p className="text-stone-600 leading-relaxed max-w-2xl mb-8 sm:mb-10 text-base sm:text-lg">
+            Every order is made to your brief. Tell us the details that matter and we build to match.
+          </p>
+          <div className="grid gap-5 sm:grid-cols-2 lg:grid-cols-4">
+            {CUSTOMIZE.map((c) => (
+              <div key={c.label} className="rounded-2xl bg-[#faf8f5] p-6 ring-1 ring-stone-200/80">
+                <h3 className="font-bold text-stone-900 mb-1.5">{c.label}</h3>
+                <p className="text-stone-600 text-sm leading-relaxed">{c.text}</p>
+              </div>
+            ))}
+          </div>
+        </div>
+      </section>
+
+      {/* Enquiry process */}
+      <section className="py-14 sm:py-20">
         <div className="max-w-6xl mx-auto px-5 sm:px-8">
           <h2 className="font-display text-2xl sm:text-3xl lg:text-4xl font-bold text-[#17120d] mb-8 sm:mb-10 max-w-3xl">
             The project enquiry process
