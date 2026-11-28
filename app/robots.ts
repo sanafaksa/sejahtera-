@@ -1,34 +1,10 @@
 import type { MetadataRoute } from "next";
 import { SITE_URL } from "@/lib/site";
 
-// AI crawlers / scrapers we ask to stay out (compliant ones obey robots.txt).
-// Search engines (Googlebot, Bingbot, …) are intentionally NOT listed so SEO
-// and link previews keep working.
-const AI_CRAWLERS = [
-  "GPTBot",
-  "OAI-SearchBot",
-  "ChatGPT-User",
-  "ClaudeBot",
-  "Claude-Web",
-  "anthropic-ai",
-  "CCBot",
-  "Google-Extended",
-  "PerplexityBot",
-  "Perplexity-User",
-  "Bytespider",
-  "Amazonbot",
-  "Applebot-Extended",
-  "Meta-ExternalAgent",
-  "FacebookBot",
-  "Diffbot",
-  "Omgilibot",
-  "Omgili",
-  "ImagesiftBot",
-  "cohere-ai",
-  "YouBot",
-  "DataForSeoBot",
-];
-
+// Crawling is fully open by site-owner request: all crawlers (search engines
+// and AI crawlers) may index the public site. Only the admin area and internal
+// API/invoice routes are disallowed. To restrict AI crawlers again, add a rule
+// like `{ userAgent: [<bots>], disallow: "/" }`.
 export default function robots(): MetadataRoute.Robots {
   return {
     rules: [
@@ -36,10 +12,6 @@ export default function robots(): MetadataRoute.Robots {
         userAgent: "*",
         allow: "/",
         disallow: ["/ilv-studio", "/api/", "/invoice/"],
-      },
-      {
-        userAgent: AI_CRAWLERS,
-        disallow: "/",
       },
     ],
     sitemap: `${SITE_URL}/sitemap.xml`,

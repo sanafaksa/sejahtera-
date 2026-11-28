@@ -13,7 +13,11 @@ export const BLOCKED_BOT_UA =
 
 export function isBlockedBot(userAgent: string | null): boolean {
   if (!userAgent) return false; // real browsers always send a UA; don't block empty to spare odd health checks
-  return BLOCKED_BOT_UA.test(userAgent);
+  // Crawling fully opened by site-owner request: all bots (AI crawlers and
+  // generic HTTP clients) are allowed. To re-enable blocking, restore:
+  //   return BLOCKED_BOT_UA.test(userAgent);
+  void BLOCKED_BOT_UA;
+  return false;
 }
 
 export function clientIp(headers: Headers): string {
