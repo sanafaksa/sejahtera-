@@ -2,7 +2,7 @@ import { getProductList } from "@/lib/public-data";
 import type { Metadata } from "next";
 import JsonLd from "@/components/JsonLd";
 import CollectionNav from "@/components/CollectionNav";
-import { absoluteUrl, pageMetadata, webPageStructuredData } from "@/lib/site";
+import { SITE, absoluteUrl, webPageStructuredData } from "@/lib/site";
 import ProductCard from "@/components/ProductCard";
 import FadeInView from "@/components/animations/FadeInView";
 import StaggerContainer, {
@@ -35,13 +35,44 @@ async function getProducts(searchParams: SearchParams) {
   }
 }
 
-const PRODUCTS_META = pageMetadata({
-  title: "Handcrafted Copper & Brass Products",
-  description:
-    "Explore handcrafted copper and brass bathtubs, basins, lighting, doors and decor from Boyolali, Indonesia. Bespoke sizes and worldwide shipping.",
-  path: "/products",
-  keywords: ["copper bathtubs","copper sinks","brass doors","copper lamps","copper home decor","buy handmade copper"],
-});
+const PRODUCTS_TITLE = "Copper Craftsmanship & Handcrafted Copper Products";
+const PRODUCTS_DESCRIPTION =
+  "Explore handcrafted copper and brass bathtubs, basins, lighting, doors and custom architectural products for luxury homes, hotels, resorts and villas worldwide.";
+const PRODUCTS_SOCIAL_TITLE = `${PRODUCTS_TITLE} | ${SITE.name}`;
+
+// Inline metadata (not pageMetadata) so the Indonesia-focused SITE_KEYWORDS are not
+// merged in — this page is positioned for international "copper craftsmanship".
+const PRODUCTS_META: Metadata = {
+  title: PRODUCTS_TITLE,
+  description: PRODUCTS_DESCRIPTION,
+  keywords: [
+    "copper craftsmanship",
+    "handcrafted copper products",
+    "custom copper products",
+    "copper bathtubs",
+    "copper wash basins",
+    "brass doors",
+    "copper lighting",
+    "luxury copper products",
+    "custom architectural metalwork",
+  ],
+  alternates: { canonical: "/products" },
+  openGraph: {
+    type: "website",
+    siteName: SITE.name,
+    locale: "en_US",
+    url: "/products",
+    title: PRODUCTS_SOCIAL_TITLE,
+    description: PRODUCTS_DESCRIPTION,
+    images: [{ url: SITE.ogImage, alt: "Handcrafted copper bathtub by Ilavioo" }],
+  },
+  twitter: {
+    card: "summary_large_image",
+    title: PRODUCTS_SOCIAL_TITLE,
+    description: PRODUCTS_DESCRIPTION,
+    images: [SITE.ogImage],
+  },
+};
 
 // Search and sort views are thin duplicates of /products: keep them out of the index.
 export async function generateMetadata({
@@ -158,7 +189,7 @@ export default async function ProductsPage({
             path: "/products",
             name: "Products",
             description:
-              "Handcrafted copper and brass bathtubs, basins, lighting, doors and decor from Boyolali, Indonesia.",
+              "Handcrafted copper and brass products for luxury homes, hotels, resorts, villas and architectural projects worldwide.",
             extra: {
               mainEntity: {
                 "@type": "ItemList",
@@ -175,14 +206,87 @@ export default async function ProductsPage({
         />
       )}
       <PageHero
-        title="Copper & Brass Products"
-        description="Discover bespoke architectural fixtures, soaking tubs, chandeliers, and vessels forged by master artisans from Boyolali."
+        title="Copper Craftsmanship & Handcrafted Products"
+        description="Discover handcrafted copper bathtubs, basins, lighting, brass doors, and bespoke architectural pieces created for luxury residential and hospitality projects worldwide."
         fadeTo="#faf8f5"
       >
         <ProductsFilter />
       </PageHero>
 
       <CollectionNav className="container mx-auto px-4 sm:px-6 lg:px-8 pt-2" />
+
+      <section className="pt-10 sm:pt-14" aria-labelledby="craftsmanship-intro">
+        <div className="container mx-auto px-4 sm:px-6 lg:px-8">
+          <div className="max-w-3xl mx-auto text-center">
+            <h2
+              id="craftsmanship-intro"
+              className="font-display text-2xl sm:text-3xl font-bold text-[#17120d] mb-4"
+            >
+              The Art of Copper Craftsmanship
+            </h2>
+            <p className="text-stone-600 leading-relaxed mb-4">
+              Our collection brings together handcrafted copper and brass products
+              shaped for distinctive interiors and architectural projects. From{" "}
+              <Link
+                href="/collections/copper-bathtubs"
+                className="text-[#b87333] font-semibold underline-offset-2 hover:underline"
+              >
+                copper bathtubs
+              </Link>{" "}
+              and{" "}
+              <Link
+                href="/collections/copper-sinks-basins"
+                className="text-[#b87333] font-semibold underline-offset-2 hover:underline"
+              >
+                copper wash basins
+              </Link>{" "}
+              to{" "}
+              <Link
+                href="/collections/copper-lighting"
+                className="text-[#b87333] font-semibold underline-offset-2 hover:underline"
+              >
+                copper lighting
+              </Link>
+              ,{" "}
+              <Link
+                href="/collections/brass-doors-wall-panels"
+                className="text-[#b87333] font-semibold underline-offset-2 hover:underline"
+              >
+                brass doors and wall panels
+              </Link>
+              , and bespoke architectural pieces, every product is created with careful
+              attention to form, material, proportion, and finish.
+            </p>
+            <p className="text-stone-600 leading-relaxed">
+              Explore refined products for luxury homes, boutique hotels, resorts, villas,
+              and commercial interiors. Custom dimensions, finishes, and project-specific
+              designs are available for architects, interior designers, hospitality teams,
+              and private clients. Learn more about{" "}
+              <Link
+                href="/craftsmanship"
+                className="text-[#b87333] font-semibold underline-offset-2 hover:underline"
+              >
+                our copper craftsmanship
+              </Link>
+              , explore{" "}
+              <Link
+                href="/export"
+                className="text-[#b87333] font-semibold underline-offset-2 hover:underline"
+              >
+                custom and bespoke project orders
+              </Link>
+              , or browse our{" "}
+              <Link
+                href="/gallery"
+                className="text-[#b87333] font-semibold underline-offset-2 hover:underline"
+              >
+                full craftsmanship gallery
+              </Link>
+              .
+            </p>
+          </div>
+        </div>
+      </section>
 
       <section className="py-12 sm:py-16">
         <div className="container mx-auto px-4 sm:px-6 lg:px-8">
@@ -201,12 +305,13 @@ export default async function ProductsPage({
                 </div>
                 <div className="relative z-10">
                   <h2 className="font-display text-3xl sm:text-4xl font-bold mb-4">
-                    Can&apos;t Find What You&apos;re Looking For?
+                    Looking for a Custom Copper or Brass Design?
                   </h2>
                   <p className="text-lg sm:text-xl text-white/80 mb-8 max-w-2xl mx-auto">
-                    We specialize in custom copper crafts tailored to your
-                    unique specifications. Let&apos;s create something
-                    extraordinary together.
+                    We create bespoke copper and brass products for luxury
+                    interiors, hospitality projects, villas, and architectural
+                    spaces. Share your requirements with our team and request a
+                    custom quotation.
                   </p>
                   <div className="flex flex-col sm:flex-row gap-3 justify-center">
                     <Link
@@ -214,13 +319,13 @@ export default async function ProductsPage({
                       className="inline-flex items-center justify-center px-8 py-3.5 copper-metal text-white rounded-full font-semibold relative overflow-hidden hover:brightness-[1.06] transition-[filter] duration-300"
                     >
                       <Sparkles className="w-5 h-5 mr-2" />
-                      Request Custom Design
+                      Request a Custom Quote
                     </Link>
                     <Link
-                      href="/gallery"
+                      href="/craftsmanship"
                       className="inline-flex items-center justify-center px-8 py-3.5 leather-texture text-[#f3e3d2] rounded-full font-semibold relative overflow-hidden transition-[filter] duration-300 ring-1 ring-white/25 hover:brightness-110"
                     >
-                      View Gallery
+                      Explore Our Craftsmanship
                     </Link>
                   </div>
                 </div>
