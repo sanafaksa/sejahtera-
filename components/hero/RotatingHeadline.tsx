@@ -76,7 +76,7 @@ export default function RotatingHeadline({ className = "" }: { className?: strin
   return (
     <h1 className={className}>
       <span className="sr-only">
-        Ilavioo — handcrafted copper and brass from Boyolali, Indonesia
+        Handcrafted Copper and Brass for International Projects
       </span>
       <span aria-hidden="true">
         {text}

@@ -27,7 +27,7 @@ import {
 import { getProductList } from "@/lib/public-data";
 import FaqSection from "@/components/FaqSection";
 import JsonLd from "@/components/JsonLd";
-import { SITE, SITE_KEYWORDS, SITE_URL, absoluteUrl, pageMetadata } from "@/lib/site";
+import { SITE, SITE_KEYWORDS, SITE_URL, absoluteUrl } from "@/lib/site";
 import HeroBathtubAnimated from "@/components/hero/HeroBathtubAnimated";
 import RotatingHeadline from "@/components/hero/RotatingHeadline";
 import CopperTubShowcase from "@/components/hero/CopperTubShowcase";
@@ -63,13 +63,47 @@ const CARD_DOTS = [
   ["#d4af37", "#1c1c1c", "#b87333"],
 ];
 
-// Products shown first on the home page, in this order (by slug).
-export const metadata: Metadata = pageMetadata({
-  title: null,
-  description: SITE.description,
-  path: "/",
-  keywords: ["copper bathtub manufacturer", "custom copper bathtub", "brass mosque door replica", "copper sink supplier", "copper lighting exporter", "copper bathtub USA", "copper bathtub Europe", "copper bathtub Middle East"],
-});
+// Homepage metadata is built inline (the same render-time system) so it targets
+// international keywords only — the global SITE_KEYWORDS are not merged here.
+const HOME_DESCRIPTION =
+  "Discover handcrafted copper bathtubs, wash basins, brass doors and architectural metalwork for premium homes, hotels and resorts worldwide.";
+const HOME_SOCIAL_TITLE = "Custom Copper and Brass Products for International Projects | Ilavioo";
+const HOME_OG_IMAGE = { url: SITE.ogImage, alt: "Handcrafted copper and brass pieces by Ilavioo" };
+
+export const metadata: Metadata = {
+  // Absolute so the exact title renders on the root route (the layout template
+  // only wraps nested routes).
+  title: { absolute: HOME_SOCIAL_TITLE },
+  description: HOME_DESCRIPTION,
+  keywords: [
+    "custom copper and brass products",
+    "custom copper products manufacturer",
+    "handcrafted copper bathtubs",
+    "custom copper wash basins",
+    "brass doors and wall panels",
+    "copper products for hotels and resorts",
+    "copper and brass interior products",
+    "copper bathtub USA",
+    "copper bathtub Europe",
+    "copper bathtub Middle East",
+  ],
+  alternates: { canonical: "/" },
+  openGraph: {
+    type: "website",
+    siteName: SITE.name,
+    locale: "en_US",
+    url: "/",
+    title: HOME_SOCIAL_TITLE,
+    description: HOME_DESCRIPTION,
+    images: [HOME_OG_IMAGE],
+  },
+  twitter: {
+    card: "summary_large_image",
+    title: HOME_SOCIAL_TITLE,
+    description: HOME_DESCRIPTION,
+    images: [HOME_OG_IMAGE.url],
+  },
+};
 
 const ORGANIZATION_LD = {
   "@context": "https://schema.org",
@@ -120,7 +154,7 @@ const WEBSITE_LD = {
 
 const HOME_FEATURED_SLUGS = [
   "imperial-nabawi-brass-grand-entrance-door",
-  "tumang-fluted-copper-urn-planter",
+  "fluted-copper-urn-planter",
   "sculptural-kaligrafi-copper-wall-panel",
   "artisanal-copper-countertop-wash-basin",
 ];
@@ -264,7 +298,7 @@ export default async function Home() {
 
               <FadeInView direction="up" delay={0.35}>
                 <p className="text-sm sm:text-base text-stone-600 leading-relaxed mb-8 max-w-lg">
-                  Bespoke copper, brass, and aluminium pieces forged by master artisans with over 30 years of heritage in Boyolali, Indonesia. Because every piece is shaped entirely by hand, no two creations are ever identical.
+                  Bespoke copper, brass, and aluminium pieces forged by master artisans with over 30 years of heritage. Because every piece is shaped entirely by hand, no two creations are ever identical.
                 </p>
               </FadeInView>
 

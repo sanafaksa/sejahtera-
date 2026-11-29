@@ -49,15 +49,15 @@ export const CATEGORIES: ProductCategory[] = [
     slug: "copper-bathtubs",
     keywords: ["copper bathtub", "handmade copper bathtub", "hammered copper bathtub", "freestanding copper tub", "brass bathtub", "copper soaking tub", "luxury copper bath", "copper bathtub for sale", "custom copper bathtub"],
     name: "Copper Bathtubs",
-    title: "Handmade Copper & Brass Bathtubs",
-    heading: "Handmade Copper & Brass Bathtubs",
+    title: "Handcrafted Copper Bathtubs | Custom Luxury Bathtubs",
+    heading: "Handcrafted Copper Bathtubs for Luxury Interiors",
     description:
-      "Freestanding copper and brass bathtubs hand-hammered in Boyolali, Indonesia. Custom sizes and finishes, made to order and shipped worldwide and to Bali.",
+      "Explore handcrafted copper bathtubs with custom sizes and finishes for premium homes, hotels, resorts and architectural projects.",
     match: /bath\s?tub|\btub\b|soaking/i,
     intro: [
-      "A copper bathtub is the centrepiece of a bathroom: warm to the eye, heavy and solid, and different in every light. Ilavioo bathtubs are shaped and hammered by hand by coppersmiths in Boyolali, a Central Java village with generations of metalworking behind it.",
-      "We make freestanding tubs in solid copper and in brass, in classic roll-top, double-slipper and contemporary forms. Interiors can be left in metal or finished in white enamel, and the outside can be mirror-polished, hammered, antiqued or left to develop a natural patina.",
-      "Every tub is made to order, so the length, width and depth can follow your bathroom and the way you like to bathe. Send us a reference photo, a sketch or your architect's drawing.",
+      "A handcrafted copper bathtub is a true centrepiece: warm to the eye, solid underfoot, and quietly different in every light. Each Ilavioo bathtub is raised, hammered and finished entirely by hand by master coppersmiths, so the surface carries the subtle texture and depth that only hand-work can give. No two tubs are ever identical.",
+      "We make freestanding tubs in solid copper and in brass — not plated sheet — in classic roll-top, double-slipper and clean contemporary forms. Copper brings a warm red-gold tone that deepens beautifully over the years, while brass reads as more formal and golden. Both age gracefully and are built to last a lifetime of daily use.",
+      "Because every bathtub is made to order, the length, width, depth and wall height follow your bathroom and the way you like to bathe. Share a reference photo, a sketch or an architect's drawing, and our team confirms the dimensions, material and finish before any metal is shaped.",
     ],
     guideHeading: "Choosing a copper bathtub",
     guide: [
@@ -80,15 +80,29 @@ export const CATEGORIES: ProductCategory[] = [
     ],
     qa: [
       {
-        q: "Can you make a copper bathtub in a custom size?",
-        a: "Yes. Every tub is made to order, so we can follow the length, width and depth you need. Send the dimensions or a drawing with your enquiry.",
+        q: "What is a handcrafted copper bathtub?",
+        a: "A handcrafted copper bathtub is a freestanding bath formed entirely by hand from solid copper (or brass) sheet, rather than cast, pressed or plated by machine. Skilled coppersmiths cut, raise and hammer the metal over forms and anvils, then shape the rim, base and walls until the tub holds its form and its character. The result is a one-of-a-kind piece: a hand-hammered texture, the weight of solid metal, and a living finish that develops a deeper patina over time. Because the work is manual, every bathtub carries small, intentional variations that mass-produced tubs cannot reproduce.",
       },
       {
-        q: "How do I care for a copper bathtub?",
-        a: "Wipe it with a soft, clean cloth and avoid abrasive cleaners. Coated tubs keep their colour; raw copper slowly develops a deeper patina. Care instructions come with every order.",
+        q: "Can the bathtub be custom-sized?",
+        a: "Yes. Every bathtub is made to order, so the length, width, depth and wall height are built to your specification rather than chosen from fixed stock sizes. This matters when a tub has to fit a specific alcove, sit under a sloped ceiling, suit a taller bather, or match a repeated layout across many hotel rooms. Send the internal dimensions you want, the floor space available, and the intended position of the taps and drain; our team reviews the measurements and confirms a final specification before production begins. Custom sizing applies to single pieces and to matched sets for larger projects.",
       },
-      SHARED_QA_LEAD,
-      SHARED_QA_SHIPPING,
+      {
+        q: "Which finishes are available?",
+        a: "Copper and brass can be finished in several ways, inside and out. Exterior options include bright mirror-polished, hand-hammered texture, antiqued (darkened) and a natural living patina that deepens over time. Interiors can be left in bare metal or finished in smooth white enamel for a lighter look and easy cleaning. A clear protective coating can be applied to hold the original colour, or the metal can be left raw so it ages naturally. Tell us the look you are aiming for — classic, contemporary or rustic — and we will recommend a finish combination and explain how it will wear.",
+      },
+      {
+        q: "Is it suitable for hotels, resorts and premium homes?",
+        a: "Yes. Solid copper and brass are durable, repairable and naturally resistant to corrosion, which suits both private bathrooms and high-use hospitality settings. For hotels and resorts we produce matched sets of identical tubs to one specification, so guest rooms and suites stay consistent. For private homes and premium residential projects, a single bespoke tub becomes the focal point of the bathroom. Architects and interior designers can specify the exact size, finish and form to fit a scheme, and we work from drawings or reference images for both residential and commercial projects.",
+      },
+      {
+        q: "What information is needed for a project quotation?",
+        a: "To prepare an accurate quotation we need the product and the quantity, the dimensions (length, width, depth and wall height), the material (copper or brass), the interior and exterior finishes, and the intended application — residential, hotel, resort or architectural. Any drawings, elevations or reference images help us match the shape and detail precisely, and sharing your project requirements, such as timelines or technical constraints, helps us advise on what is feasible. With those details we confirm the specification and provide a quotation; prices are quoted per project rather than listed, because each piece is bespoke.",
+      },
+      {
+        q: "How should buyers compare bathtub dimensions and installation needs?",
+        a: "When comparing tubs, look past the outside length to the usable internal bathing length and depth, since wall thickness and rim design change how much room there really is. Check the empty weight and the filled weight so the floor structure can safely carry a solid-metal tub, especially on upper floors. Confirm where the overflow and drain sit and how they connect to your plumbing, and allow clearance around a freestanding tub for cleaning and for the taps. If you are weighing up options, send us the bathroom dimensions and we will advise on the tub size, weight and tap and drain positions before you commit, so the piece fits and installs cleanly.",
+      },
     ],
   },
   {
