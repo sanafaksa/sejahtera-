@@ -4,6 +4,7 @@ import { authOptions } from "@/lib/auth";
 import { prisma } from "@/lib/prisma";
 import { revalidateTag } from "next/cache";
 import { PRODUCTS_TAG } from "@/lib/public-data";
+import { logActivity } from "@/lib/audit";
 import { cloudinary } from "@/lib/cloudinary";
 import { computeSeoForSave, normalizeSeoStatus, sanitizeOverrides, slugify } from "@/lib/product-seo";
 
@@ -113,6 +114,7 @@ export async function PUT(
     // Check if product exists
     const existingProduct = await prisma.product.findUnique({
       where: { id: productId },
+      include: { specifications: { select: { price: true } } },
     });
 
     if (!existingProduct) {
@@ -228,6 +230,18 @@ export async function PUT(
     });
 
     revalidateTag(PRODUCTS_TAG);
+    const oldPrice = existingProduct.specifications?.price ?? null;
+    const newPrice = product.specifications?.price ?? null;
+    const priceChanged = (oldPrice || null) !== (newPrice || null);
+    await logActivity({
+      action: "update",
+      entity: "product",
+      entityId: productId,
+      summary: priceChanged
+        ? `Mengubah harga ${product.name}: ${oldPrice || "—"} → ${newPrice || "—"}`
+        : `Mengubah produk ${product.name}`,
+      meta: priceChanged ? { oldPrice, newPrice } : undefined,
+    });
     return NextResponse.json(product);
   } catch (error) {
     console.error("Error updating product:", error);
@@ -292,6 +306,7 @@ export async function DELETE(
     });
 
     revalidateTag(PRODUCTS_TAG);
+    await logActivity({ action: "delete", entity: "product", entityId: productId, summary: `Menghapus produk ${product.name}` });
     return NextResponse.json(
       { message: "Product deleted successfully" },
       { status: 200 }

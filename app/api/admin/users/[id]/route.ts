@@ -3,6 +3,7 @@ import { z } from "zod";
 import bcrypt from "bcryptjs";
 import { getServerSession } from "next-auth";
 import { prisma } from "@/lib/prisma";
+import { logActivity } from "@/lib/audit";
 import { authOptions } from "@/lib/auth";
 import { denyIfNotSuperadmin } from "@/lib/admin-auth";
 
@@ -42,7 +43,11 @@ export async function PATCH(req: Request, { params }: { params: Promise<{ id: st
   if (parsed.data.password) data.password = await bcrypt.hash(parsed.data.password, 10);
 
   try {
-    await prisma.user.update({ where: { id }, data });
+    const u = await prisma.user.update({ where: { id }, data });
+    const what = [data.role ? `role → ${data.role}` : "", data.password ? "reset password" : "", data.name !== undefined ? "nama" : ""]
+      .filter(Boolean)
+      .join(", ");
+    await logActivity({ action: "update", entity: "user", entityId: id, summary: `Mengubah akun ${u.email}${what ? ` (${what})` : ""}` });
     return NextResponse.json({ ok: true });
   } catch {
     return NextResponse.json({ error: "Tidak ditemukan" }, { status: 404 });
@@ -63,7 +68,8 @@ export async function DELETE(_req: Request, { params }: { params: Promise<{ id: 
   }
 
   try {
-    await prisma.user.delete({ where: { id } });
+    const u = await prisma.user.delete({ where: { id } });
+    await logActivity({ action: "delete", entity: "user", entityId: id, summary: `Menghapus akun ${u.email}` });
     return NextResponse.json({ ok: true });
   } catch {
     return NextResponse.json({ error: "Tidak ditemukan" }, { status: 404 });

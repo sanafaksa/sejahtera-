@@ -1,6 +1,7 @@
 import { NextResponse } from "next/server";
 import { z } from "zod";
 import { prisma } from "@/lib/prisma";
+import { upsertLeadFromEnquiry } from "@/lib/crm/server";
 
 export const runtime = "nodejs";
 
@@ -29,6 +30,14 @@ export async function POST(request: Request) {
     await prisma.contactMessage.create({
       data: { ...data, phone: phone ? phone : null },
     });
+    // File the sender under CRM Leads too (best effort).
+    await upsertLeadFromEnquiry({
+      name: data.name,
+      email: data.email,
+      phone: phone || null,
+      source: "contact",
+      note: `Form kontak: ${data.subject}`,
+    }).catch((error) => console.warn("Could not file contact as lead:", error));
     return NextResponse.json({ ok: true });
   } catch (error) {
     console.error("Failed to store contact message:", error);

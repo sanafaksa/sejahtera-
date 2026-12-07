@@ -2,6 +2,7 @@ import { prisma } from "@/lib/prisma";
 import { requireAdminPage } from "@/lib/admin-auth";
 import DashboardGreeting from "@/components/admin/DashboardGreeting";
 import CountUpNumber from "@/components/animations/CountUpNumber";
+import DashboardCrm from "@/components/admin/crm/DashboardCrm";
 import Link from "next/link";
 import Image from "next/image";
 import {
@@ -17,6 +18,8 @@ import {
   Upload,
   FileText,
   BarChart3,
+  Handshake,
+  UserPlus,
 } from "lucide-react";
 
 export const dynamic = "force-dynamic";
@@ -70,6 +73,8 @@ export default async function AdminDashboardPage() {
   ];
 
   const actions = [
+    { label: "Penawaran baru", text: "Catat permintaan harga", href: "/ilv-studio/penawaran/baru", icon: Handshake },
+    { label: "Kontak baru", text: "Tambah lead / pelanggan", href: "/ilv-studio/leads/baru", icon: UserPlus },
     { label: "Tambah produk", text: "Buat produk baru", href: "/ilv-studio/products/new", icon: Plus },
     { label: "Upload galeri", text: "Foto & video workshop", href: "/ilv-studio/gallery/new", icon: Upload },
     { label: "Invoice baru", text: "Buat & kirim invoice", href: "/ilv-studio/invoice/baru", icon: FileText },
@@ -121,6 +126,9 @@ export default async function AdminDashboardPage() {
           );
         })}
       </section>
+
+      {/* CRM overview */}
+      <DashboardCrm />
 
       <div className="grid lg:grid-cols-3 gap-4 sm:gap-6 items-start">
         {/* Recent products */}
