@@ -4,6 +4,7 @@ import { authOptions } from "@/lib/auth";
 import { prisma } from "@/lib/prisma";
 import { revalidateTag } from "next/cache";
 import { PRODUCTS_TAG } from "@/lib/public-data";
+import { logActivity } from "@/lib/audit";
 import { computeSeoForSave, normalizeSeoStatus, sanitizeOverrides, slugify } from "@/lib/product-seo";
 
 // Define types for request body
@@ -178,6 +179,12 @@ export async function POST(request: NextRequest) {
     });
 
     revalidateTag(PRODUCTS_TAG);
+    await logActivity({
+      action: "create",
+      entity: "product",
+      entityId: product.id,
+      summary: `Menambah produk ${product.name}${specifications?.price ? ` (harga ${specifications.price})` : ""}`,
+    });
     return NextResponse.json(product, { status: 201 });
   } catch (error) {
     console.error("Error creating product:", error);

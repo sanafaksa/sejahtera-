@@ -12,7 +12,7 @@ export { cloudinary };
 export async function uploadToCloudinary(
   fileBuffer: Buffer,
   folder = "ilavioo",
-  resourceType: "auto" | "image" | "video" = "auto"
+  resourceType: "auto" | "image" | "video" | "raw" = "auto"
 ) {
   return new Promise<{
     url: string;

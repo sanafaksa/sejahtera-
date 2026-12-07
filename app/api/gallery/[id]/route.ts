@@ -6,6 +6,7 @@ import { getServerSession } from "next-auth";
 import { authOptions } from "@/lib/auth";
 import { revalidateTag } from "next/cache";
 import { GALLERY_TAG } from "@/lib/public-data";
+import { logActivity } from "@/lib/audit";
 
 async function requireAdmin() {
   const session = await getServerSession(authOptions);
@@ -49,6 +50,7 @@ export async function PUT(
     },
   });
   revalidateTag(GALLERY_TAG);
+  await logActivity({ action: "update", entity: "gallery", entityId: id, summary: `Mengubah galeri: ${updated.title || updated.type}` });
   return NextResponse.json(updated);
 }
 
@@ -73,6 +75,7 @@ export async function DELETE(
     }
 
     await prisma.galleryAsset.delete({ where: { id } });
+    await logActivity({ action: "delete", entity: "gallery", entityId: id, summary: `Menghapus aset galeri #${id}` });
 
     if (asset.url) {
       try {

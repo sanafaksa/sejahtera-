@@ -2,6 +2,7 @@ import type { MetadataRoute } from "next";
 import { getProductList } from "@/lib/public-data";
 import { absoluteUrl } from "@/lib/site";
 import { CATEGORIES } from "@/lib/categories";
+import { getPublishedPosts } from "@/lib/content";
 
 // Rebuilt hourly so new products appear without a redeploy.
 export const revalidate = 3600;
@@ -12,6 +13,9 @@ const STATIC_PAGES: { path: string; priority: number; changeFrequency: "weekly" 
   { path: "/export", priority: 0.8, changeFrequency: "monthly" },
   { path: "/bali", priority: 0.8, changeFrequency: "monthly" },
   { path: "/gallery", priority: 0.7, changeFrequency: "monthly" },
+  { path: "/blog", priority: 0.7, changeFrequency: "weekly" },
+  { path: "/catalog", priority: 0.6, changeFrequency: "monthly" },
+  { path: "/projects", priority: 0.6, changeFrequency: "monthly" },
   { path: "/craftsmanship", priority: 0.8, changeFrequency: "monthly" },
   { path: "/about", priority: 0.6, changeFrequency: "monthly" },
   { path: "/contact", priority: 0.6, changeFrequency: "yearly" },
@@ -44,6 +48,20 @@ export default async function sitemap(): Promise<MetadataRoute.Sitemap> {
   } catch (error) {
     // Database unreachable: still serve the static pages.
     console.error("sitemap: could not load products", error);
+  }
+
+  try {
+    for (const post of await getPublishedPosts()) {
+      entries.push({
+        url: absoluteUrl(`/blog/${post.slug}`),
+        lastModified: post.updatedAt,
+        changeFrequency: "monthly",
+        priority: 0.7,
+        ...(post.coverUrl ? { images: [post.coverUrl] } : {}),
+      });
+    }
+  } catch (error) {
+    console.error("sitemap: could not load posts", error);
   }
 
   return entries;

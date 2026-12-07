@@ -4,6 +4,7 @@ import { getServerSession } from "next-auth";
 import { authOptions } from "@/lib/auth";
 import { revalidateTag } from "next/cache";
 import { GALLERY_TAG } from "@/lib/public-data";
+import { logActivity } from "@/lib/audit";
 
 export async function GET(req: Request) {
   const { searchParams } = new URL(req.url);
@@ -62,5 +63,6 @@ export async function POST(req: Request) {
   });
 
   revalidateTag(GALLERY_TAG);
+  await logActivity({ action: "create", entity: "gallery", entityId: created.id, summary: `Upload galeri: ${created.title || created.type}` });
   return NextResponse.json(created, { status: 201 });
 }

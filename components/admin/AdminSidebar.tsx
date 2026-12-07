@@ -18,20 +18,56 @@ import {
   Users,
   PanelLeftClose,
   PanelLeftOpen,
+  Contact,
+  Handshake,
+  CalendarClock,
+  Truck,
+  BookOpen,
+  Newspaper,
+  Quote,
+  History,
+  type LucideIcon,
 } from "lucide-react";
 import { signOut, useSession } from "next-auth/react";
 import { motion } from "framer-motion";
 import { useEffect, useState } from "react";
 
-const sections = [
+type BadgeKey = "unread" | "followUps";
+interface NavItem {
+  name: string;
+  href: string;
+  icon: LucideIcon;
+  badge?: BadgeKey;
+}
+interface NavSection {
+  label: string;
+  items: NavItem[];
+}
+
+const sections: NavSection[] = [
+  {
+    label: "Utama",
+    items: [{ name: "Dashboard", href: "/ilv-studio/dashboard", icon: LayoutDashboard }],
+  },
+  {
+    label: "CRM & Transaksi",
+    items: [
+      { name: "Leads & Pelanggan", href: "/ilv-studio/leads", icon: Contact },
+      { name: "Pesan", href: "/ilv-studio/pesan", icon: Mail, badge: "unread" },
+      { name: "Follow-up", href: "/ilv-studio/follow-up", icon: CalendarClock, badge: "followUps" },
+      { name: "Penawaran", href: "/ilv-studio/penawaran", icon: Handshake },
+      { name: "Invoice", href: "/ilv-studio/invoice", icon: FileText },
+      { name: "Pesanan", href: "/ilv-studio/pesanan", icon: Truck },
+    ],
+  },
   {
     label: "Kelola website",
     items: [
-      { name: "Dashboard", href: "/ilv-studio/dashboard", icon: LayoutDashboard },
       { name: "Products", href: "/ilv-studio/products", icon: Package },
       { name: "Gallery", href: "/ilv-studio/gallery", icon: ImageIcon },
-      { name: "Pesan", href: "/ilv-studio/pesan", icon: Mail, badge: true },
-      { name: "Invoice", href: "/ilv-studio/invoice", icon: FileText },
+      { name: "Katalog", href: "/ilv-studio/katalog", icon: BookOpen },
+      { name: "Artikel", href: "/ilv-studio/artikel", icon: Newspaper },
+      { name: "Proyek & Testimoni", href: "/ilv-studio/testimoni", icon: Quote },
     ],
   },
   {
@@ -44,13 +80,24 @@ const sections = [
 ];
 
 // Shown only to superadmins.
-const superadminSection = {
+const superadminSection: NavSection = {
   label: "Superadmin",
   items: [
     { name: "Pengaturan", href: "/ilv-studio/pengaturan", icon: Settings },
     { name: "Akun admin", href: "/ilv-studio/pengaturan/akun", icon: Users },
+    { name: "Activity Log", href: "/ilv-studio/activity-log", icon: History },
   ],
 };
+
+/** The nav item whose href is the longest prefix of the path (so /pengaturan/akun doesn't also light up /pengaturan). */
+function activeHref(pathname: string | null, all: NavItem[]): string | null {
+  if (!pathname) return null;
+  let best: string | null = null;
+  for (const it of all) {
+    if ((pathname === it.href || pathname.startsWith(it.href + "/")) && (!best || it.href.length > best.length)) best = it.href;
+  }
+  return best;
+}
 
 interface AdminSidebarProps {
   /** Mobile drawer open. */
@@ -69,13 +116,15 @@ export default function AdminSidebar({ isOpen, onClose, collapsed, onToggleColla
   // Desktop-only hide for labels when folded.
   const label = collapsed ? "lg:hidden" : "";
 
-  // Unread contact messages, refreshed on navigation.
-  const [unread, setUnread] = useState(0);
+  const active = activeHref(pathname, navSections.flatMap((s) => s.items));
+
+  // Unread messages and follow-ups due today, refreshed on navigation.
+  const [badges, setBadges] = useState<Record<BadgeKey, number>>({ unread: 0, followUps: 0 });
   useEffect(() => {
     let alive = true;
-    fetch("/api/admin/messages")
-      .then((r) => (r.ok ? r.json() : { unread: 0 }))
-      .then((d) => alive && setUnread(Number(d?.unread) || 0))
+    fetch("/api/admin/badges")
+      .then((r) => (r.ok ? r.json() : null))
+      .then((d) => alive && d && setBadges({ unread: Number(d.unread) || 0, followUps: Number(d.followUps) || 0 }))
       .catch(() => undefined);
     return () => {
       alive = false;
@@ -125,7 +174,7 @@ export default function AdminSidebar({ isOpen, onClose, collapsed, onToggleColla
         </div>
 
         {/* Navigation */}
-        <nav className={`flex-1 overflow-y-auto overflow-x-hidden px-3 pb-3 space-y-5 ${collapsed ? "lg:space-y-3" : ""}`}>
+        <nav className={`flex-1 overflow-y-auto overflow-x-hidden px-3 pb-3 space-y-4 ${collapsed ? "lg:space-y-3" : ""}`}>
           {navSections.map((section) => (
             <div key={section.label}>
               <p
@@ -136,9 +185,9 @@ export default function AdminSidebar({ isOpen, onClose, collapsed, onToggleColla
               {collapsed && <div className="hidden lg:block mx-auto mb-3 h-px w-8 bg-stone-900/10" aria-hidden="true" />}
               <ul className="space-y-1">
                 {section.items.map((item) => {
-                  const isActive = pathname === item.href || pathname?.startsWith(item.href + "/");
+                  const isActive = active === item.href;
                   const Icon = item.icon;
-                  const count = "badge" in item && item.badge ? unread : 0;
+                  const count = item.badge ? badges[item.badge] : 0;
                   return (
                     <li key={item.href}>
                       <Link

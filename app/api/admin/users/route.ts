@@ -2,6 +2,7 @@ import { NextResponse } from "next/server";
 import { z } from "zod";
 import bcrypt from "bcryptjs";
 import { prisma } from "@/lib/prisma";
+import { logActivity } from "@/lib/audit";
 import { denyIfNotSuperadmin } from "@/lib/admin-auth";
 
 export const runtime = "nodejs";
@@ -40,5 +41,6 @@ export async function POST(request: Request) {
   await prisma.user.create({
     data: { email, name: parsed.data.name || null, password, role: parsed.data.role },
   });
+  await logActivity({ action: "create", entity: "user", entityId: email, summary: `Menambah akun ${email} (${parsed.data.role})` });
   return NextResponse.json({ ok: true });
 }
